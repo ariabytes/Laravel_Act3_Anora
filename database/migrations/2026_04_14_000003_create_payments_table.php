@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('order_id')->constrained('orders');
+            $table->enum('status', ['Paid', 'Unpaid'])->default('Unpaid');
+            $table->decimal('paid_amount', 10, 2);
             $table->timestamps();
         });
     }

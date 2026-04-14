@@ -9,11 +9,12 @@ class Payment extends Model
     protected $table = 'payments';
     protected $fillable = [
         'order_id',
+        'paid_amount',
         'status'
     ];
 
-    public function orders()
+    public function order()
     {
-        return $this->belongsTo(Orders::class);
+        return $this->belongsTo(Order::class, 'order_id');
     }
 }

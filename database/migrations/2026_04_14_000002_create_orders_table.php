@@ -13,6 +13,9 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('rice_id')->constrained('rice');
+            $table->integer('quantity');
+            $table->decimal('total_amount', 10, 2);
             $table->timestamps();
         });
     }
